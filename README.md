@@ -35,7 +35,7 @@ Create your own [custom agents](https://code.visualstudio.com/docs/copilot/custo
 
 ### Option 1: Automated Setup
 
-1. Download [`create-sdd-setup.prompt.md`](https://github.com/segunak/spec-kit-native/blob/main/create-sdd-setup.prompt.md) and place it at `.github/prompts/create-sdd-setup.prompt.md` in your repo.
+1. Download [`create-sdd-setup.prompt.md`](https://github.com/segunak/spec-kit-native/blob/master/create-sdd-setup.prompt.md) and place it at `.github/prompts/create-sdd-setup.prompt.md` in your repo.
 2. Open VS Code, open GitHub Copilot Chat, switch to Agent mode, and type `/createSddSetup`. (In GitHub Copilot CLI, you can run the prompt file the same way.)
 3. Answer a few questions about your project.
 4. Review the generated files, edit as needed.
@@ -43,7 +43,7 @@ Create your own [custom agents](https://code.visualstudio.com/docs/copilot/custo
 
 ### Option 2: Manual Setup
 
-Copy the files from the [`example/`](https://github.com/segunak/spec-kit-native/tree/main/example) folder into your repo and customize them:
+Copy the files from the [`example/`](https://github.com/segunak/spec-kit-native/tree/master/example) folder into your repo and customize them:
 
 ```text
 example/.github/copilot-instructions.md           -> your repo's .github/copilot-instructions.md
@@ -55,17 +55,17 @@ example/.github/skills/specify/                    -> your repo's .github/skills
 
 | File | What It Does | VS Code Feature | Adapted From |
 | --- | --- | --- | --- |
-| `.github/copilot-instructions.md` | Your team's constitution. Architectural principles, conventions, non-negotiables. Loaded into every GitHub Copilot interaction automatically. | [Custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) | [constitution-template.md](https://github.com/github/spec-kit/blob/main/templates/constitution-template.md) |
-| `.github/instructions/sdd-planning.instructions.md` | Enhances Plan mode output with SDD rigor: uncertainty markers, phase gates, verification steps. In VS Code, switch to the Plan agent in the dropdown (or type `/plan`). In GitHub Copilot CLI, press `Shift+Tab` for plan mode. | [Custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) | [plan.md](https://github.com/github/spec-kit/blob/main/templates/commands/plan.md) + [plan-template.md](https://github.com/github/spec-kit/blob/main/templates/plan-template.md) |
-| `.github/skills/specify/SKILL.md` | On-demand `/specify` slash command. Creates structured feature specs with user stories, acceptance criteria, and `[NEEDS CLARIFICATION]` markers. | [Agent skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | [specify.md](https://github.com/github/spec-kit/blob/main/templates/commands/specify.md) |
-| `.github/skills/specify/spec-template.md` | Output format template for the `/specify` skill. Loaded on-demand when generating a spec. | [Agent skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | [spec-template.md](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) |
+| `.github/copilot-instructions.md` | Your team's constitution. Architectural principles, conventions, non-negotiables. Loaded into every GitHub Copilot interaction automatically. | [Custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) | [constitution-template.md](https://github.com/github/spec-kit/blob/master/templates/constitution-template.md) |
+| `.github/instructions/sdd-planning.instructions.md` | Enhances Plan mode output with SDD rigor: uncertainty markers, phase gates, verification steps. In VS Code, switch to the Plan agent in the dropdown (or type `/plan`). In GitHub Copilot CLI, press `Shift+Tab` for plan mode. | [Custom instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) | [plan.md](https://github.com/github/spec-kit/blob/master/templates/commands/plan.md) + [plan-template.md](https://github.com/github/spec-kit/blob/master/templates/plan-template.md) |
+| `.github/skills/specify/SKILL.md` | On-demand `/specify` slash command. Creates structured feature specs with user stories, acceptance criteria, and `[NEEDS CLARIFICATION]` markers. | [Agent skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | [specify.md](https://github.com/github/spec-kit/blob/master/templates/commands/specify.md) |
+| `.github/skills/specify/spec-template.md` | Output format template for the `/specify` skill. Loaded on-demand when generating a spec. | [Agent skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) | [spec-template.md](https://github.com/github/spec-kit/blob/master/templates/spec-template.md) |
 | `.github/prompts/create-sdd-setup.prompt.md` | One-time bootstrapper. Analyzes your codebase and generates all the files above. | [Prompt files](https://code.visualstudio.com/docs/copilot/customization/prompt-files) | Original |
 
 ## How It Works
 
 ### Just Use Plan Mode (For Low Friction)
 
-Add a `copilot-instructions.md` to your repo (or run [`/init`](https://github.com/microsoft/vscode-copilot-chat/blob/main/assets/prompts/init.prompt.md) to [generate one automatically](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_use-the-init-slash-command)). Add the `sdd-planning.instructions.md` file. Then switch to the Plan agent in the GitHub Copilot Chat dropdown (or type `/plan`) in VS Code, or press `Shift+Tab` for plan mode in GitHub Copilot CLI.
+Add a `copilot-instructions.md` to your repo (or run [`/init`](https://github.com/microsoft/vscode-copilot-chat/blob/master/assets/prompts/init.prompt.md) to [generate one automatically](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_use-the-init-slash-command)). Add the `sdd-planning.instructions.md` file. Then switch to the Plan agent in the GitHub Copilot Chat dropdown (or type `/plan`) in VS Code, or press `Shift+Tab` for plan mode in GitHub Copilot CLI.
 
 The instructions file tells GitHub Copilot: "When creating implementation plans, mark ambiguities with `[NEEDS CLARIFICATION]`, separate what from how, include verification steps, reference the team's architectural principles." Plan mode reads this automatically and produces more SDD-like plans. No new commands, no behavior change.
 
@@ -87,7 +87,7 @@ The skill loads only when you invoke it or when the model determines it's releva
 
 ## The Problem
 
-Spec-Driven Development (SDD) is legit. It brings order to the chaos that is vibe coding (which no one working on mission-critical systems should be doing) and it shifts the bottleneck from writing code to [providing AI with high-quality context](https://tessl.io/blog/context-development-lifecycle-better-context-for-ai-coding-agents/). [Spec-Kit](https://github.com/github/spec-kit) formalized it with excellent [prompt templates](https://github.com/github/spec-kit/tree/main/templates/commands) that genuinely improve AI-assisted planning: `[NEEDS CLARIFICATION]` markers, phase gates, checklists, forced separation of "what" from "how."
+Spec-Driven Development (SDD) is legit. It brings order to the chaos that is vibe coding (which no one working on mission-critical systems should be doing) and it shifts the bottleneck from writing code to [providing AI with high-quality context](https://tessl.io/blog/context-development-lifecycle-better-context-for-ai-coding-agents/). [Spec-Kit](https://github.com/github/spec-kit) formalized it with excellent [prompt templates](https://github.com/github/spec-kit/tree/master/templates/commands) that genuinely improve AI-assisted planning: `[NEEDS CLARIFICATION]` markers, phase gates, checklists, forced separation of "what" from "how."
 
 But getting a team of developers to adopt Spec-Kit requires:
 
@@ -116,7 +116,7 @@ No Python CLI. No spec file management. No new workflow. Plan mode just gets sma
 
 ## Why Not Just Use Spec-Kit?
 
-Spec-Kit formalized Spec-Driven Development and its [prompt templates](https://github.com/github/spec-kit/tree/main/templates/commands) are excellent. This project takes those templates (MIT licensed) and makes them native to GitHub Copilot. Here's why:
+Spec-Kit formalized Spec-Driven Development and its [prompt templates](https://github.com/github/spec-kit/tree/master/templates/commands) are excellent. This project takes those templates (MIT licensed) and makes them native to GitHub Copilot. Here's why:
 
 | | Spec-Kit | spec-kit-native |
 | --- | --- | --- |
@@ -142,7 +142,7 @@ The VS Code guide's approach makes sense for teams that want total control over 
 <details>
 <summary><strong>How the built-in Plan agent actually works under the hood</strong></summary>
 
-The built-in Plan agent is itself a custom agent. The [planAgentProvider.ts](https://github.com/microsoft/vscode-copilot-chat/blob/main/src/extension/agents/vscode-node/planAgentProvider.ts) code in the VS Code Copilot Chat extension dynamically generates the Plan agent definition at runtime. It builds the agent body (instructions, workflow phases, plan style guide) programmatically based on your VS Code settings (like whether askQuestions is enabled, whether the Explore subagent is enabled, what model is configured). It then writes it to a cache directory as `Plan.agent.md`.
+The built-in Plan agent is itself a custom agent. The [planAgentProvider.ts](https://github.com/microsoft/vscode-copilot-chat/blob/master/src/extension/agents/vscode-node/planAgentProvider.ts) code in the VS Code Copilot Chat extension dynamically generates the Plan agent definition at runtime. It builds the agent body (instructions, workflow phases, plan style guide) programmatically based on your VS Code settings (like whether askQuestions is enabled, whether the Explore subagent is enabled, what model is configured). It then writes it to a cache directory as `Plan.agent.md`.
 
 The Plan agent is not a static file shipped with VS Code. It's generated by the extension code each time your settings change. That's why it can adapt to feature flags and experiments. The file follows the exact same `.agent.md` format that you'd use for your own custom agents.
 
@@ -152,8 +152,8 @@ When you add instruction files to your repo, the Plan agent reads them and incor
 
 Relevant source code:
 
-- [planAgentProvider.ts](https://github.com/microsoft/vscode-copilot-chat/blob/main/src/extension/agents/vscode-node/planAgentProvider.ts) - The code that generates the Plan agent in VS Code.
-- [agentTypes.ts](https://github.com/microsoft/vscode-copilot-chat/blob/main/src/extension/agents/vscode-node/agentTypes.ts) - Agent configuration types and defaults in VS Code.
+- [planAgentProvider.ts](https://github.com/microsoft/vscode-copilot-chat/blob/master/src/extension/agents/vscode-node/planAgentProvider.ts) - The code that generates the Plan agent in VS Code.
+- [agentTypes.ts](https://github.com/microsoft/vscode-copilot-chat/blob/master/src/extension/agents/vscode-node/agentTypes.ts) - Agent configuration types and defaults in VS Code.
 
 </details>
 
@@ -223,8 +223,8 @@ flowchart LR
 | Spec-Kit Command | What It Does | spec-kit-native Equivalent | Status |
 | --- | --- | --- | --- |
 | `/speckit.specify` | Creates structured feature spec | `/specify` skill ([SKILL.md](example/.github/skills/specify/SKILL.md)) | **Captured.** Max 3 `[NEEDS CLARIFICATION]` markers, prioritized user stories, Given/When/Then acceptance scenarios, MUST requirements, tech-agnostic success criteria, reasonable defaults, 9-category ambiguity scan, validation workflow, clarification table format. |
-| `/speckit.plan` | Creates implementation plan | `sdd-planning.instructions.md` enhancing native `/plan` | **Captured.** Uncertainty handling, what/how separation, structured plan sections, quality gates, constitution awareness. Plan mode's [Explore subagent](https://github.com/microsoft/vscode-copilot-chat/blob/main/src/extension/agents/vscode-node/planAgentProvider.ts) reads the codebase automatically, which Spec-Kit does not do. |
-| `/speckit.constitution` | Creates project constitution | VS Code's built-in [`/init`](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_use-the-init-slash-command) + the example `copilot-instructions.md` | **Handled natively.** `/init` already [analyzes your codebase and generates copilot-instructions.md](https://github.com/microsoft/vscode-copilot-chat/blob/main/assets/prompts/init.prompt.md). I provide an example constitution template and the `/createSddSetup` bootstrapper enhances whatever `/init` produces. |
+| `/speckit.plan` | Creates implementation plan | `sdd-planning.instructions.md` enhancing native `/plan` | **Captured.** Uncertainty handling, what/how separation, structured plan sections, quality gates, constitution awareness. Plan mode's [Explore subagent](https://github.com/microsoft/vscode-copilot-chat/blob/master/src/extension/agents/vscode-node/planAgentProvider.ts) reads the codebase automatically, which Spec-Kit does not do. |
+| `/speckit.constitution` | Creates project constitution | VS Code's built-in [`/init`](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_use-the-init-slash-command) + the example `copilot-instructions.md` | **Handled natively.** `/init` already [analyzes your codebase and generates copilot-instructions.md](https://github.com/microsoft/vscode-copilot-chat/blob/master/assets/prompts/init.prompt.md). I provide an example constitution template and the `/createSddSetup` bootstrapper enhances whatever `/init` produces. |
 | `/speckit.clarify` | Asks clarification questions on spec | Built into `/specify` skill (step 6) + Plan mode's native [askQuestions tool](https://code.visualstudio.com/docs/copilot/agents/planning#_how-to-plan-a-task) | **Captured.** The `/specify` skill includes a 9-category ambiguity scan and presents clarification questions in table format. Plan mode also asks clarifying questions natively during the Alignment phase. No separate command needed. |
 | `/speckit.tasks` | Generates task list from plan | Plan mode's native [todo list](https://code.visualstudio.com/docs/copilot/agents/planning#_track-progress-with-the-todo-list) + structured steps with dependencies | **Skipped (handled natively).** When Spec-Kit was created, Plan mode had no todo list feature. Now it [breaks down requests into individual tasks and updates automatically as the AI completes each step](https://code.visualstudio.com/docs/copilot/agents/planning#_track-progress-with-the-todo-list). Plan output already includes steps with dependency markers, parallel/blocking annotations, and verification criteria. |
 | `/speckit.implement` | Executes tasks from plan | Plan mode's ["Start Implementation" handoff button](https://code.visualstudio.com/docs/copilot/agents/planning#_how-to-plan-a-task) | **Skipped (handled natively).** Plan mode has a built-in "Start Implementation" button that hands the plan to the coding agent. You can choose to implement in the same session, or hand off to a [background agent](https://code.visualstudio.com/docs/copilot/agents/background-agents) or [cloud agent](https://code.visualstudio.com/docs/copilot/agents/cloud-agents). |
@@ -240,12 +240,12 @@ flowchart LR
 
 | Template | spec-kit-native Equivalent | Status |
 | --- | --- | --- |
-| [spec-template.md](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) | [skills/specify/spec-template.md](example/.github/skills/specify/spec-template.md) | **Captured.** All sections: user scenarios, requirements, success criteria, edge cases, key entities, assumptions. |
-| [plan-template.md](https://github.com/github/spec-kit/blob/main/templates/plan-template.md) | Concepts baked into [sdd-planning.instructions.md](example/.github/instructions/sdd-planning.instructions.md) | **Captured.** Technical context, constitution check, project structure, complexity tracking are represented as plan structure requirements in the instructions file. |
-| [constitution-template.md](https://github.com/github/spec-kit/blob/main/templates/constitution-template.md) | [copilot-instructions.md](example/.github/copilot-instructions.md) example | **Captured.** Principles pattern, governance section, and customization guidance. |
-| [tasks-template.md](https://github.com/github/spec-kit/blob/main/templates/tasks-template.md) | Not replicated | **Skipped (handled natively).** Plan mode generates steps with [task IDs, dependencies, parallel markers, and phase grouping](https://code.visualstudio.com/docs/copilot/agents/planning#_how-to-plan-a-task) natively. The [todo list feature](https://code.visualstudio.com/docs/copilot/agents/planning#_track-progress-with-the-todo-list) tracks completion. |
-| [checklist-template.md](https://github.com/github/spec-kit/blob/main/templates/checklist-template.md) | Not replicated | **Skipped.** See `/speckit.checklist` justification above. |
-| [agent-file-template.md](https://github.com/github/spec-kit/blob/main/templates/agent-file-template.md) | Not applicable | **N/A.** This repo uses native VS Code [custom agent](https://code.visualstudio.com/docs/copilot/customization/custom-agents), [skill](https://code.visualstudio.com/docs/copilot/customization/agent-skills), and [instruction](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) formats directly. |
+| [spec-template.md](https://github.com/github/spec-kit/blob/master/templates/spec-template.md) | [skills/specify/spec-template.md](example/.github/skills/specify/spec-template.md) | **Captured.** All sections: user scenarios, requirements, success criteria, edge cases, key entities, assumptions. |
+| [plan-template.md](https://github.com/github/spec-kit/blob/master/templates/plan-template.md) | Concepts baked into [sdd-planning.instructions.md](example/.github/instructions/sdd-planning.instructions.md) | **Captured.** Technical context, constitution check, project structure, complexity tracking are represented as plan structure requirements in the instructions file. |
+| [constitution-template.md](https://github.com/github/spec-kit/blob/master/templates/constitution-template.md) | [copilot-instructions.md](example/.github/copilot-instructions.md) example | **Captured.** Principles pattern, governance section, and customization guidance. |
+| [tasks-template.md](https://github.com/github/spec-kit/blob/master/templates/tasks-template.md) | Not replicated | **Skipped (handled natively).** Plan mode generates steps with [task IDs, dependencies, parallel markers, and phase grouping](https://code.visualstudio.com/docs/copilot/agents/planning#_how-to-plan-a-task) natively. The [todo list feature](https://code.visualstudio.com/docs/copilot/agents/planning#_track-progress-with-the-todo-list) tracks completion. |
+| [checklist-template.md](https://github.com/github/spec-kit/blob/master/templates/checklist-template.md) | Not replicated | **Skipped.** See `/speckit.checklist` justification above. |
+| [agent-file-template.md](https://github.com/github/spec-kit/blob/master/templates/agent-file-template.md) | Not applicable | **N/A.** This repo uses native VS Code [custom agent](https://code.visualstudio.com/docs/copilot/customization/custom-agents), [skill](https://code.visualstudio.com/docs/copilot/customization/agent-skills), and [instruction](https://code.visualstudio.com/docs/copilot/customization/custom-instructions) formats directly. |
 
 </details>
 
